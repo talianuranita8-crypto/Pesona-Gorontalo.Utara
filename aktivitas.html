@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas | Pesona Gorontalo Utara</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #0077be;
+            --primary-gold: #d4af37;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --transition: all 0.3s ease-in-out;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fafafa;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 8%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: var(--white);
+        }
+
+        .logo { font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--primary-gold); }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--white);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--primary-gold); }
+
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Subpage */
+        .hero-sub {
+            height: 50vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-top: 60px;
+        }
+
+        .hero-sub h1 { font-size: 3.5rem; animation: fadeInUp 1s ease-out; }
+
+        /* Section Aktivitas */
+        section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-title .underline { width: 80px; height: 4px; background: var(--primary-gold); margin: 0 auto; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover { transform: translateY(-10px); }
+        .card-img { height: 250px; width: 100%; background-size: cover; background-position: center; }
+        .card-content { padding: 25px; }
+        .card-content h3 { color: var(--primary-blue); margin-bottom: 15px; }
+
+        /* Footer */
+        footer { background: #0a0a0a; color: var(--white); padding: 60px 8% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--primary-gold); margin-bottom: 20px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: #888; }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: var(--primary-blue);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: 0.5s;
+        }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a { color: var(--white); font-size: 1.2rem; font-weight: 600; text-transform: uppercase; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+            .hero-sub h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">PESONA<span>GORUT</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="destinasi.html">Destinasi</a></li>
+            <li><a href="aktivitas.html" class="active">Aktivitas</a></li>
+            <li><a href="budaya.html">Budaya</a></li>
+            <li><a href="kuliner.html">Kuliner</a></li>
+            <li><a href="itinerary.html">Itinerary</a></li>
+            <li><a href="akomodasi.html">Akomodasi</a></li>
+            <li><a href="keberlanjutan.html">Keberlanjutan</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header class="hero-sub">
+        <div class="hero-content">
+            <h1>Aktivitas Seru</h1>
+            <p>Dari relaksasi di pantai hingga petualangan bawah laut.</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="section-title">
+            <h2>Pengalaman Tak Terlupakan</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="card-content">
+                    <h3>Snorkeling & Diving</h3>
+                    <p>Jelajahi keindahan terumbu karang yang masih alami dan beragam biota laut di sekitar perairan Teluk Kwandang.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="card-content">
+                    <h3>Camping di Tepi Pantai</h3>
+                    <p>Nikmati malam bertabur bintang di Pantai Minanga. Pengalaman berkemah yang tenang dengan suara ombak yang menenangkan.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="card-content">
+                    <h3>Island Hopping</h3>
+                    <p>Sewa perahu lokal dan jelajahi gugusan pulau-pulau kecil dalam satu hari. Dari Saronde ke Bugisa hingga Mohinggito.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="card-content">
+                    <h3>Wisata Sejarah</h3>
+                    <p>Telusuri jejak masa lalu di Benteng Orange. Belajar tentang sejarah kolonial sambil menikmati pemandangan dari ketinggian.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="color: white;">PESONA<span>GORUT</span></a>
+                <p style="margin-top: 15px; color: #ccc;">Menjelajahi keindahan utara Sulawesi.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul style="color: #ccc;">
+                    <li><a href="destinasi.html">Destinasi</a></li>
+                    <li><a href="budaya.html">Budaya</a></li>
+                    <li><a href="kuliner.html">Kuliner</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Dinas Pariwisata Gorontalo Utara.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const mobileNav = document.createElement('div');
+            mobileNav.className = 'mobile-nav';
+            const navLinks = document.querySelector('.nav-links').innerHTML;
+            mobileNav.innerHTML = `<div class="close-btn" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: white; cursor: pointer;">&times;</div>${navLinks}`;
+            document.body.appendChild(mobileNav);
+
+            menuBtn.addEventListener('click', () => mobileNav.classList.add('active'));
+            mobileNav.querySelector('.close-btn').addEventListener('click', () => mobileNav.classList.remove('active'));
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.card, .section-title').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

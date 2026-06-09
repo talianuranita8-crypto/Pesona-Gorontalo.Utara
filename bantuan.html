@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan | Pesona Gorontalo Utara</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #0077be;
+            --primary-gold: #d4af37;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --transition: all 0.3s ease-in-out;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fafafa;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 8%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: var(--white);
+        }
+
+        .logo { font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--primary-gold); }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--white);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--primary-gold); }
+
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Subpage */
+        .hero-sub {
+            height: 50vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-top: 60px;
+        }
+
+        .hero-sub h1 { font-size: 3.5rem; animation: fadeInUp 1s ease-out; }
+
+        /* Section Bantuan */
+        section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-title .underline { width: 80px; height: 4px; background: var(--primary-gold); margin: 0 auto; }
+
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { margin-bottom: 15px; border-bottom: 1px solid #ddd; background: white; border-radius: 10px; box-shadow: var(--shadow); }
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 25px;
+        }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 20px; }
+        .faq-item.active i { transform: rotate(180deg); transition: 0.3s; }
+
+        .help-contact { text-align: center; margin-top: 60px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--primary-gold);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer { background: #0a0a0a; color: var(--white); padding: 60px 8% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--primary-gold); margin-bottom: 20px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: #888; }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: var(--primary-blue);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: 0.5s;
+        }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a { color: var(--white); font-size: 1.2rem; font-weight: 600; text-transform: uppercase; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+            .hero-sub h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">PESONA<span>GORUT</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="destinasi.html">Destinasi</a></li>
+            <li><a href="aktivitas.html">Aktivitas</a></li>
+            <li><a href="budaya.html">Budaya</a></li>
+            <li><a href="kuliner.html">Kuliner</a></li>
+            <li><a href="itinerary.html">Itinerary</a></li>
+            <li><a href="akomodasi.html">Akomodasi</a></li>
+            <li><a href="keberlanjutan.html">Keberlanjutan</a></li>
+            <li><a href="bantuan.html" class="active">Bantuan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header class="hero-sub">
+        <div class="hero-content">
+            <h1>Pusat Bantuan</h1>
+            <p>Informasi praktis untuk perjalanan Anda yang lancar.</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="section-title">
+            <h2>Panduan Wisatawan</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Bagaimana transportasi menuju Pulau Saronde? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Anda bisa menyewa perahu dari Pelabuhan Kwandang atau dermaga terdekat. Perjalanan laut memakan waktu sekitar 30-45 menit tergantung kondisi cuaca.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Apakah ada ATM di area wisata? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">ATM tersedia di pusat kota Kwandang. Namun, sangat disarankan membawa uang tunai secukupnya saat berkunjung ke pulau-pulau kecil karena tidak tersedia mesin ATM di sana.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Apakah sinyal ponsel bagus di pulau? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Di Pulau Saronde sinyal cukup baik untuk provider utama, namun di pulau yang lebih jauh seperti Pulau Raja, sinyal mungkin sangat terbatas atau hilang sama sekali.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Kapan waktu terbaik berkunjung? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Waktu terbaik adalah saat musim kemarau antara bulan April hingga September untuk cuaca yang cerah dan laut yang tenang untuk snorkeling.</div>
+            </div>
+        </div>
+
+        <div class="help-contact">
+            <h3>Butuh bantuan lebih lanjut?</h3>
+            <p>Tim kami siap menjawab pertanyaan Anda secara langsung melalui halaman kontak.</p>
+            <a href="kontak.html" class="btn">Hubungi Kami</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="color: white;">PESONA<span>GORUT</span></a>
+                <p style="margin-top: 15px; color: #ccc;">Melayani dengan sepenuh hati.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Informasi</h4>
+                <ul style="color: #ccc;">
+                    <li><a href="destinasi.html">Destinasi</a></li>
+                    <li><a href="akomodasi.html">Akomodasi</a></li>
+                    <li><a href="keberlanjutan.html">Keberlanjutan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Dinas Pariwisata Gorontalo Utara.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const mobileNav = document.createElement('div');
+            mobileNav.className = 'mobile-nav';
+            const navLinks = document.querySelector('.nav-links').innerHTML;
+            mobileNav.innerHTML = `<div class="close-btn" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: white; cursor: pointer;">&times;</div>${navLinks}`;
+            document.body.appendChild(mobileNav);
+
+            menuBtn.addEventListener('click', () => mobileNav.classList.add('active'));
+            mobileNav.querySelector('.close-btn').addEventListener('click', () => mobileNav.classList.remove('active'));
+
+            // FAQ Accordion
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.addEventListener('click', () => {
+                    const item = q.parentElement;
+                    item.classList.toggle('active');
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.faq-item, .section-title, .help-contact').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

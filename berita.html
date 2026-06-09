@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Acara | Pesona Gorontalo Utara</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #0077be;
+            --primary-gold: #d4af37;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --transition: all 0.3s ease-in-out;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fafafa;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 8%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: var(--white);
+        }
+
+        .logo { font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--primary-gold); }
+
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--white);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a.active { color: var(--primary-gold); }
+
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero Subpage */
+        .hero-sub {
+            height: 40vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-top: 60px;
+        }
+
+        .hero-sub h1 { font-size: 3rem; animation: fadeInUp 1s ease-out; }
+
+        /* Section Berita */
+        section { padding: 60px 8%; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 10px; }
+        .section-title .underline { width: 80px; height: 4px; background: var(--primary-gold); margin: 0 auto; }
+
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .news-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+        .news-card:hover { transform: translateY(-10px); }
+        .news-img { height: 200px; width: 100%; background-size: cover; background-position: center; }
+        .news-content { padding: 25px; }
+        .news-date { font-size: 0.85rem; color: var(--primary-gold); font-weight: 600; margin-bottom: 10px; display: block; }
+        .news-content h3 { color: var(--primary-blue); margin-bottom: 15px; font-size: 1.4rem; }
+        .news-content p { color: #666; margin-bottom: 20px; font-size: 0.95rem; }
+        .read-more { font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 5px; }
+        .read-more:hover { color: var(--primary-gold); }
+
+        /* Footer */
+        footer { background: #0a0a0a; color: var(--white); padding: 40px 8% 20px; text-align: center; }
+        .footer-bottom { font-size: 0.9rem; color: #888; }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: var(--primary-blue);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: 0.5s;
+        }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a { color: var(--white); font-size: 1.2rem; font-weight: 600; text-transform: uppercase; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">PESONA<span>GORUT</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="destinasi.html">Destinasi</a></li>
+            <li><a href="aktivitas.html">Aktivitas</a></li>
+            <li><a href="budaya.html">Budaya</a></li>
+            <li><a href="kuliner.html">Kuliner</a></li>
+            <li><a href="itinerary.html">Itinerary</a></li>
+            <li><a href="akomodasi.html">Akomodasi</a></li>
+            <li><a href="keberlanjutan.html">Keberlanjutan</a></li>
+            <li><a href="perencanaan.html">Perencanaan</a></li>
+            <li><a href="pemesanan.html">Pemesanan</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="berita.html" class="active">Berita</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header class="hero-sub">
+        <div class="hero-content">
+            <h1>Berita & Acara</h1>
+            <p>Ikuti perkembangan terbaru dan festival budaya di Gorontalo Utara.</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="section-title">
+            <h2>Update Terkini</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="news-content">
+                    <span class="news-date">15 Juni 2026</span>
+                    <h3>Festival Saronde 2026 Segera Hadir</h3>
+                    <p>Persiapkan diri Anda untuk festival bahari terbesar tahun ini. Menampilkan balap perahu tradisional, pameran kuliner, dan konser musik di tepi pantai.</p>
+                    <a href="#" class="read-more">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="news-content">
+                    <span class="news-date">02 Juni 2026</span>
+                    <h3>Pembukaan Spot Snorkeling Baru</h3>
+                    <p>Dinas Pariwisata baru saja meresmikan area konservasi terumbu karang baru di sekitar Pulau Bugisa yang kini dibuka untuk wisatawan terbatas.</p>
+                    <a href="#" class="read-more">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="news-content">
+                    <span class="news-date">20 Mei 2026</span>
+                    <h3>Workshop Kain Karawo untuk Wisatawan</h3>
+                    <p>Kini wisatawan dapat belajar langsung teknik menyulam Kain Karawo dari para pengrajin lokal di desa wisata Kwandang setiap akhir pekan.</p>
+                    <a href="#" class="read-more">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            &copy; 2026 Dinas Pariwisata Gorontalo Utara. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.menu-btn');
+            const mobileNav = document.createElement('div');
+            mobileNav.className = 'mobile-nav';
+            const navLinks = document.querySelector('.nav-links').innerHTML;
+            mobileNav.innerHTML = `<div class="close-btn" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: white; cursor: pointer;">&times;</div>${navLinks}`;
+            document.body.appendChild(mobileNav);
+
+            menuBtn.addEventListener('click', () => mobileNav.classList.add('active'));
+            mobileNav.querySelector('.close-btn').addEventListener('click', () => mobileNav.classList.remove('active'));
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.news-card, .section-title').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
